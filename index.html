@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nandani 🐿️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; background: var(--bg); font-family: 'Poppins', sans-serif; overflow-x: hidden; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .card { width: 90%; max-width: 400px; background: white; border-radius: 30px; padding: 25px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.1); position: relative; z-index: 10; min-height: 550px; display: flex; flex-direction: column; justify-content: space-between; margin: 20px; }
+        .step { display: none; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+        .main-img { width: 100%; height: 220px; border-radius: 20px; object-fit: contain; margin-bottom: 15px; background: #fff; }
+        .btn { background: var(--pink); color: white; border: none; padding: 15px; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; font-size: 16px; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3); }
+        #movingSq { position: absolute; font-size: 40px; cursor: pointer; z-index: 100; display: none; }
+        #scratch-container { position: relative; width: 250px; height: 180px; margin: 0 auto; border: 3px dashed var(--pink); border-radius: 15px; overflow: hidden; }
+        #scratch-canvas { position: absolute; top: 0; left: 0; cursor: crosshair; touch-action: none; }
+        .scratch-content { width: 100%; height: 100%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box; }
+        .scratch-content img { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; margin-bottom: 5px; }
+        .scratch-content p { font-size: 11px; color: #444; line-height: 1.3; margin: 0; font-weight: 600; }
+        p { color: #444; font-size: 14px; line-height: 1.6; }
+        h2 { color: var(--pink); font-size: 20px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/66o20v.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="movingSq" onclick="caught()">🐿️</div>
+
+    <div class="card">
+        <div class="step active" id="s0">
+            <img src="https://i.ibb.co/cB5Xtdz/Cute-Kawaii-Chubby-Mochi-Panda-bear-Sticker-Zazzle.jpg" class="main-img">
+            <h2>Hii Nandani 🐿️</h2>
+            <p>Ready ho tasks poore karne ke liye?</p>
+            <button class="btn" onclick="start()">Chalo Shuru Karein! ➔</button>
+        </div>
+
+        <div class="step" id="s1">
+            <h2>Task 1: Catch Me!</h2>
+            <p>Isko 3 baar pakdo tabhi aage jane dunga! <br>(Caught: <span id="count">0</span>/3)</p>
+        </div>
+
+        <div class="step" id="s2">
+            <h2>Task 2: Sachaai</h2>
+            <p>Duniya ka sabse bada Pagal kaun hai? 😂</p>
+            <button class="btn" onclick="alert('Jhoot mat bolo!')">Main Hoon</button>
+            <button class="btn" onclick="alert('Nahi, kuch aur...')">Bhai Hai</button>
+            <button class="btn" onclick="go(3)">Hum Dono! ✅</button>
+        </div>
+
+        <div class="step" id="s3">
+            <h2>Task 3: Scratch It!</h2>
+            <p>Isko ungli se saaf karo...</p>
+            <div id="scratch-container">
+                <div class="scratch-content">
+                    <img src="https://i.ibb.co/zVLjGSZg/Snapchat-1180445161.jpg">
+                    <p>"Jab Miloge toh mujhe itni der tak gale Lagana, Jab tak intezar ke Palon ka hisab na ho jaaye"</p>
+                </div>
+                <canvas id="scratch-canvas" width="250" height="180"></canvas>
+            </div>
+            <button class="btn" id="nextBtn3" style="display:none; margin-top:15px;" onclick="go(4)">Mil Gaya! ➔</button>
+        </div>
+
+        <div class="step" id="s4">
+            <h2>Task 4: Pizza Party?</h2>
+            <p>Bhai ko party degi na? 🍕</p>
+            <button class="btn" onclick="go(5)">Haan, Bilkul! 🍫</button>
+            <button class="btn" id="noBtn" style="background:#ccc; width:100px; margin:10px auto;" onmouseover="moveNo()">Nahi!</button>
+        </div>
+
+        <div class="step" id="s5">
+            <img src="https://i.ibb.co/F4QB8Hrq/Snapchat-1681055564.jpg" class="main-img">
+            <p><i>Maybe I'm not your favorite person.<br>Maybe I'm not the first person you think of.<br>But if you ever need someone,<br>I'll always be there for you.</i></p>
+            <button class="btn" onclick="go(6)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s6">
+            <img src="https://i.ibb.co/cB5Xtdz/Cute-Kawaii-Chubby-Mochi-Panda-bear-Sticker-Zazzle.jpg" class="main-img">
+            <h2>Promise #1</h2>
+            <p>I'll do my every possible efforts to make you smile.</p>
+            <button class="btn" onclick="go(7)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s7">
+            <img src="https://i.ibb.co/67bxRMPt/7b9563ce-5f63-40c0-ba17-903312d237c3.jpg" class="main-img">
+            <h2>Promise #2</h2>
+            <p>I'm always ready to listen your "pta hai aaj kya hua"</p>
+            <button class="btn" onclick="go(8)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s8">
+            <img src="https://i.ibb.co/Tq1hz8HF/f9dd6ee0-ea4c-4871-902c-5e0489bb0cef.jpg" class="main-img">
+            <h2>Promise #3</h2>
+            <p>Tu galat hogi to bhi tera hi Sath dunga wo bhai hi kya jo sahi aur galat dekhe.</p>
+            <button class="btn" onclick="go(9)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s9">
+            <img src="https://i.ibb.co/PsC9KbnP/Fondo-de-Mocha-y-Milk.jpg" class="main-img">
+            <h2>Promise #4</h2>
+            <p>Even when the world doesn't clap for you, I will. I'll always be proud of you.</p>
+            <button class="btn" onclick="go(10)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s10">
+            <img src="https://i.ibb.co/xqfScWy5/9d0d51bd-cc6f-48ea-988b-ee699f18b3e3.jpg" class="main-img">
+            <h2>Promise #5</h2>
+            <p>I'll pray for you because I know you hide a lot behind your smile.</p>
+            <button class="btn" onclick="go(11)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s11">
+            <img src="https://i.ibb.co/wNRHQzz3/Images-By-Jana-On-Cuteeeeee-Cute-Bear-Drawings-Cute-Love-Cartoons-Cute-83.jpg" class="main-img">
+            <h2>Promise #6</h2>
+            <p>Tu thak jaayegi tab tak me teri harr baat sununga.</p>
+            <button class="btn" onclick="go(12)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s12">
+            <img src="https://i.ibb.co/TV1KCyv/Screenshot-2025-12-15-13-56-15-217-com-android-chrome-edit.jpg" class="main-img">
+            <h2>Promise #7</h2>
+            <p>I'm always ready to listen your "pta hai aaj kya hua"</p>
+            <button class="btn" onclick="go(13)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s13">
+            <img src="https://i.ibb.co/5XmpNW3X/Screenshot-2025-12-15-13-55-35-338-com-android-chrome-edit.jpg" class="main-img">
+            <h2>Promise #8</h2>
+            <p>Tumhare nakhre kya main toh Tumhe bhi utha lu.</p>
+            <button class="btn" onclick="go(14)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s14">
+            <img src="https://i.ibb.co/0yXphT2r/Screenshot-2025-12-15-13-55-04-933-com-android-chrome-edit.jpg" class="main-img">
+            <h2>Promise #9</h2>
+            <p>Sorry to flex!! But tere ilawa mai duniya ki har ladki ko thukrane ki himmat rakhta hoon.</p>
+            <button class="btn" onclick="go(15)">Next ➔</button>
+        </div>
+
+        <div class="step" id="s15">
+            <img src="https://i.ibb.co/zhgKtV7n/Milk-Mocha-Sick-Mocha.jpg" class="main-img">
+            <h2>Promise #10</h2>
+            <p>I can't fix you, but I can sit beside you and listen until it doesn't feel heavy anymore.</p>
+            <button class="btn" onclick="go(16)">Accept All ➔</button>
+        </div>
+
+        <div class="step" id="s16">
+            <img src="https://i.ibb.co/WWgMsFG4/IMG-20230610-124602-347.jpg" class="main-img">
+            <p>Tu fikar kyu karti hai, koi rahe ya na rahe main hamesha sath rahuga...</p>
+            <p><b>Tum meri personal Devi Maa ho.. hmesha meri raksha karna!</b></p>
+            <button class="btn" onclick="finish()">Happy Promise Day! 🤝</button>
+        </div>
+    </div>
+
+    <script>
+        let caughtCount = 0;
+        function go(n) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            if(n === 3) initScratch();
+        }
+
+        function start() {
+            document.getElementById('bgMusic').play();
+            go(1);
+            document.getElementById('movingSq').style.display = 'block';
+            moveSq();
+        }
+
+        function moveSq() {
+            const s = document.getElementById('movingSq');
+            s.style.top = Math.random() * 70 + 'vh';
+            s.style.left = Math.random() * 70 + 'vw';
+        }
+
+        function caught() {
+            caughtCount++;
+            document.getElementById('count').innerText = caughtCount;
+            if(caughtCount >= 3) {
+                document.getElementById('movingSq').style.display = 'none';
+                go(2);
+            } else { moveSq(); }
+        }
+
+        function initScratch() {
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#bbb';
+            ctx.fillRect(0, 0, 250, 180);
+            ctx.globalCompositeOperation = 'destination-out';
+
+            const scratch = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX) - rect.left;
+                const y = (e.clientY || e.touches[0].clientY) - rect.top;
+                ctx.beginPath();
+                ctx.arc(x, y, 25, 0, Math.PI * 2);
+                ctx.fill();
+                document.getElementById('nextBtn3').style.display = 'block';
+            };
+
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchmove', scratch);
+        }
+
+        function moveNo() {
+            const b = document.getElementById('noBtn');
+            b.style.position = 'absolute';
+            b.style.top = Math.random() * 80 + 'vh';
+            b.style.left = Math.random() * 80 + 'vw';
+        }
+
+        function finish() {
+            confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+            alert("Promises accepted! Happy Promise Day Nandani! 🐿️");
+        }
+
+        setInterval(() => { if(document.getElementById('s1').classList.contains('active')) moveSq(); }, 800);
+    </script>
+</body>
+              </html>
+  
